@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 14:00 -->
+<!-- 2026-12-02 Wed 17:11 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>CMSC216 Lab12: ~mmap()~ / Thread Performance</title>
@@ -345,7 +345,7 @@ text-align: justify;
 </head>
 <body>
 <div id="preamble" class="status">
-<i>Last Updated: 2026-12-01 Tue 14:00</i>
+<i>Last Updated: 2026-12-02 Wed 17:11</i>
 </div>
 <div id="content" class="content">
 <h1 class="title">CMSC216 Lab12: <code>mmap()</code> / Thread Performance</h1>
@@ -353,36 +353,55 @@ text-align: justify;
 <li><b>Due: 11:59pm Fri 11-Dec-2026</b> on <a href="https://www.gradescope.com/">Gradescope</a></li>
 <li><i>Approximately 1.00% of total grade</i></li>
 </ul>
-<div id="outline-container-org65f8868" class="outline-4">
-<h4 id="org65f8868">CODE DISTRIBUTION: <a href="lab12-code.zip">lab12-code.zip</a></h4>
+<div id="outline-container-orga0f2769" class="outline-4">
+<h4 id="orga0f2769">CODE DISTRIBUTION: <a href="lab12-code.zip">lab12-code.zip</a></h4>
 </div>
 
-<div id="outline-container-org558c48e" class="outline-4">
-<h4 id="org558c48e">CHANGELOG: Empty</h4>
-<div class="outline-text-4" id="text-org558c48e">
+<div id="outline-container-orgde23926" class="outline-4">
+<h4 id="orgde23926">CHANGELOG:</h4>
+<div class="outline-text-4" id="text-orgde23926">
+<dl class="org-dl">
+<dt>Wed Dec  2 05:09:07 PM EST 2026</dt><dd><p>
+The student <code>Makefile</code> was (again)
+missing the submission ID number for Gradescope which will cause
+<code>make submit</code> to fail. Folks can download a fresh copy of the
+Codepack or fill in the submission ID manually as follows:
+</p>
+<div class="org-src-container">
+<pre class="src src-makefile"><code>  # CMSC216 Makefile
+  AN = lab12
+  CLASS = 216
+  GS_COURSE_ID = 1345748
+  GS_ASSIGN_ID = 9137955  # originally NA, replace with the indicated ID
+</code></pre>
+</div>
+<p>
+Sorry for biffing two labs in a row like this. -Prof K
+</p></dd>
+</dl>
 </div>
 </div>
-<div id="outline-container-orgad2d22f" class="outline-4">
-<h4 id="orgad2d22f"></h4>
-<div class="outline-text-4" id="text-orgad2d22f">
+<div id="outline-container-orgd9efd90" class="outline-4">
+<h4 id="orgd9efd90"></h4>
+<div class="outline-text-4" id="text-orgd9efd90">
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb07fe58">1. Rationale</a></li>
-<li><a href="#orgdae6250">2. Codepack</a></li>
-<li><a href="#org04eef3e">3. Problem 2 Overview and Background</a></li>
-<li><a href="#org87f2f63">4. Basic Overview of Threads</a></li>
-<li><a href="#orgbe89841">5. Special Note On Testing</a></li>
-<li><a href="#orgc3a02bd">6. QUESTIONS.txt File Contents</a></li>
-<li><a href="#org5bdc60e">7. Submission</a></li>
+<li><a href="#orgb6b7583">1. Rationale</a></li>
+<li><a href="#org137ba73">2. Codepack</a></li>
+<li><a href="#orgf5ba008">3. Problem 2 Overview and Background</a></li>
+<li><a href="#org961ca71">4. Basic Overview of Threads</a></li>
+<li><a href="#org7c51da2">5. Special Note On Testing</a></li>
+<li><a href="#org8253b0a">6. QUESTIONS.txt File Contents</a></li>
+<li><a href="#org83c3494">7. Submission</a></li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgb07fe58" class="outline-2">
-<h2 id="orgb07fe58"><span class="section-number-2">1</span> Rationale</h2>
+<div id="outline-container-orgb6b7583" class="outline-2">
+<h2 id="orgb6b7583"><span class="section-number-2">1</span> Rationale</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Programs can request virtual memory to be mapped into their address
@@ -401,17 +420,17 @@ threads, divvying up work, and synchronizing the threads as they
 contribute a shared result.
 </p>
 </div>
-<div id="outline-container-org5188251" class="outline-4">
-<h4 id="org5188251">Associated Reading / Preparation</h4>
-<div class="outline-text-4" id="text-org5188251">
+<div id="outline-container-orgddbe1b4" class="outline-4">
+<h4 id="orgddbe1b4">Associated Reading / Preparation</h4>
+<div class="outline-text-4" id="text-orgddbe1b4">
 <p>
 Bryant and O'Hallaron: Ch 12.3-6 covers threaded programming.
 </p>
 </div>
 </div>
-<div id="outline-container-org9bf907d" class="outline-4">
-<h4 id="org9bf907d">Grading Policy</h4>
-<div class="outline-text-4" id="text-org9bf907d">
+<div id="outline-container-org5f254cb" class="outline-4">
+<h4 id="org5f254cb">Grading Policy</h4>
+<div class="outline-text-4" id="text-org5f254cb">
 <p>
 Credit for this lab is earned by completing the code/answers in the
 Lab codepack and submitting a Zip of the work to Gradescope preferably
@@ -435,8 +454,8 @@ submissions. See the <a href="https://www.cs.umd.edu/~profk/216/syllabus.html">f
 </div>
 </div>
 </div>
-<div id="outline-container-orgdae6250" class="outline-2">
-<h2 id="orgdae6250"><span class="section-number-2">2</span> Codepack</h2>
+<div id="outline-container-org137ba73" class="outline-2">
+<h2 id="org137ba73"><span class="section-number-2">2</span> Codepack</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The codepack for the lab contains the following files:
@@ -547,8 +566,8 @@ The codepack for the lab contains the following files:
 </table>
 </div>
 </div>
-<div id="outline-container-org04eef3e" class="outline-2">
-<h2 id="org04eef3e"><span class="section-number-2">3</span> Problem 2 Overview and Background</h2>
+<div id="outline-container-orgf5ba008" class="outline-2">
+<h2 id="orgf5ba008"><span class="section-number-2">3</span> Problem 2 Overview and Background</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 This lab deals with matrices and vectors again similar to a previous
@@ -563,8 +582,8 @@ implementation.
 </p>
 </div>
 </div>
-<div id="outline-container-org87f2f63" class="outline-2">
-<h2 id="org87f2f63"><span class="section-number-2">4</span> Basic Overview of Threads</h2>
+<div id="outline-container-org961ca71" class="outline-2">
+<h2 id="org961ca71"><span class="section-number-2">4</span> Basic Overview of Threads</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Threads allow the creation of multiple "threads of execution" within
@@ -599,8 +618,8 @@ function calls used to facilitate it.
 </p>
 </div>
 </div>
-<div id="outline-container-orgbe89841" class="outline-2">
-<h2 id="orgbe89841"><span class="section-number-2">5</span> Special Note On Testing</h2>
+<div id="outline-container-org7c51da2" class="outline-2">
+<h2 id="org7c51da2"><span class="section-number-2">5</span> Special Note On Testing</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 The code is tuned to run properly on Zaratan login nodes. Performance
@@ -667,8 +686,8 @@ col_sum_threaded wall time: 4.8283e-02 sec
 </div>
 </div>
 </div>
-<div id="outline-container-orgc3a02bd" class="outline-2">
-<h2 id="orgc3a02bd"><span class="section-number-2">6</span> QUESTIONS.txt File Contents</h2>
+<div id="outline-container-org8253b0a" class="outline-2">
+<h2 id="org8253b0a"><span class="section-number-2">6</span> QUESTIONS.txt File Contents</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 Below are the contents of the <code>QUESTIONS.txt</code> file for the lab.
@@ -1022,8 +1041,8 @@ PROBLEM 2 CODE: Complete col_sums_thread()
 </div>
 </div>
 </div>
-<div id="outline-container-org5bdc60e" class="outline-2">
-<h2 id="org5bdc60e"><span class="section-number-2">7</span> Submission</h2>
+<div id="outline-container-org83c3494" class="outline-2">
+<h2 id="org83c3494"><span class="section-number-2">7</span> Submission</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 Follow the instructions at the end of <a href="lab01.html">Lab01</a> if you need a refresher on
@@ -1033,7 +1052,7 @@ how to upload your completed lab zip to Gradescope.
 </div>
 </div>
 <div id="postamble" class="status">
-<hr/> <i> Author: Chris Kauffman (<a href="mailto:profk@umd.edu">profk@umd.edu</a>) <br/> Date: 2026-12-01 Tue 14:00 <br/> </i>
+<hr/> <i> Author: Chris Kauffman (<a href="mailto:profk@umd.edu">profk@umd.edu</a>) <br/> Date: 2026-12-02 Wed 17:11 <br/> </i>
 </div>
 </body>
 </html>
