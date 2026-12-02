@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-02 Wed 17:14 -->
+<!-- 2026-12-02 Wed 17:16 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>CMSC216 Lab12: ~mmap()~ / Thread Performance</title>
@@ -493,7 +493,7 @@ hljs.highlightAll();                  // perform highlighting on all pre blocks
 </head>
 <body>
 <div id="preamble" class="status">
-<i>Last Updated: 2026-12-02 Wed 17:14</i>
+<i>Last Updated: 2026-12-02 Wed 17:16</i>
 </div>
 <div id="content" class="content">
 <h1 class="title">CMSC216 Lab12: <code>mmap()</code> / Thread Performance</h1>
@@ -501,19 +501,19 @@ hljs.highlightAll();                  // perform highlighting on all pre blocks
 <li><b>Due: 11:59pm Fri 11-Dec-2026</b> on <a href="https://www.gradescope.com/">Gradescope</a></li>
 <li><i>Approximately 1.00% of total grade</i></li>
 </ul>
-<div id="outline-container-org81d29c5" class="outline-4">
-<h4 id="org81d29c5">CODE DISTRIBUTION: <a href="lab12-code.zip">lab12-code.zip</a></h4>
+<div id="outline-container-orgb0bc3d0" class="outline-4">
+<h4 id="orgb0bc3d0">CODE DISTRIBUTION: <a href="lab12-code.zip">lab12-code.zip</a></h4>
 </div>
 
-<div id="outline-container-orgd2320b8" class="outline-4">
-<h4 id="orgd2320b8">CHANGELOG:</h4>
-<div class="outline-text-4" id="text-orgd2320b8">
+<div id="outline-container-orga28b12e" class="outline-4">
+<h4 id="orga28b12e">CHANGELOG:</h4>
+<div class="outline-text-4" id="text-orga28b12e">
 <dl class="org-dl">
 <dt>Wed Dec  2 05:09:07 PM EST 2026</dt><dd><p>
-The student <code>Makefile</code> was
-(again) missing the assignment ID number for Gradescope which will
-cause <code>make submit</code> to fail. Folks can download a fresh copy of the
-Codepack or fill in the assignment ID ID manually as follows:
+The student <code>Makefile</code> for Lab 12
+was (again) missing the assignment ID number for Gradescope which
+will cause <code>make submit</code> to fail. Folks can download a fresh copy of
+the Codepack or fill in the assignment ID ID manually as follows:
 </p>
 <div class="org-src-container">
 <pre class="src src-makefile"><code>  # CMSC216 Makefile
@@ -529,27 +529,27 @@ Sorry for biffing two labs in a row like this. -Prof K
 </dl>
 </div>
 </div>
-<div id="outline-container-org0928e77" class="outline-4">
-<h4 id="org0928e77"></h4>
-<div class="outline-text-4" id="text-org0928e77">
+<div id="outline-container-org5ebbf9a" class="outline-4">
+<h4 id="org5ebbf9a"></h4>
+<div class="outline-text-4" id="text-org5ebbf9a">
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1f5b541">1. Rationale</a></li>
-<li><a href="#org92d9926">2. Codepack</a></li>
-<li><a href="#org0d426d4">3. Problem 2 Overview and Background</a></li>
-<li><a href="#org0e78b10">4. Basic Overview of Threads</a></li>
-<li><a href="#org05f5fe4">5. Special Note On Testing</a></li>
-<li><a href="#org809d041">6. QUESTIONS.txt File Contents</a></li>
-<li><a href="#orgdea44bc">7. Submission</a></li>
+<li><a href="#org9fc3fdb">1. Rationale</a></li>
+<li><a href="#org14cd6b2">2. Codepack</a></li>
+<li><a href="#orgae26bb5">3. Problem 2 Overview and Background</a></li>
+<li><a href="#org37cab15">4. Basic Overview of Threads</a></li>
+<li><a href="#org30193f6">5. Special Note On Testing</a></li>
+<li><a href="#org2fc2e5f">6. QUESTIONS.txt File Contents</a></li>
+<li><a href="#org16a8947">7. Submission</a></li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org1f5b541" class="outline-2">
-<h2 id="org1f5b541"><span class="section-number-2">1</span> Rationale</h2>
+<div id="outline-container-org9fc3fdb" class="outline-2">
+<h2 id="org9fc3fdb"><span class="section-number-2">1</span> Rationale</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Programs can request virtual memory to be mapped into their address
@@ -568,17 +568,17 @@ threads, divvying up work, and synchronizing the threads as they
 contribute a shared result.
 </p>
 </div>
-<div id="outline-container-org45c89bc" class="outline-4">
-<h4 id="org45c89bc">Associated Reading / Preparation</h4>
-<div class="outline-text-4" id="text-org45c89bc">
+<div id="outline-container-orgc83bc33" class="outline-4">
+<h4 id="orgc83bc33">Associated Reading / Preparation</h4>
+<div class="outline-text-4" id="text-orgc83bc33">
 <p>
 Bryant and O'Hallaron: Ch 12.3-6 covers threaded programming.
 </p>
 </div>
 </div>
-<div id="outline-container-org350f416" class="outline-4">
-<h4 id="org350f416">Grading Policy</h4>
-<div class="outline-text-4" id="text-org350f416">
+<div id="outline-container-orgfa2913a" class="outline-4">
+<h4 id="orgfa2913a">Grading Policy</h4>
+<div class="outline-text-4" id="text-orgfa2913a">
 <p>
 Credit for this lab is earned by completing the code/answers in the
 Lab codepack and submitting a Zip of the work to Gradescope preferably
@@ -602,8 +602,8 @@ submissions. See the <a href="https://www.cs.umd.edu/~profk/216/syllabus.html">f
 </div>
 </div>
 </div>
-<div id="outline-container-org92d9926" class="outline-2">
-<h2 id="org92d9926"><span class="section-number-2">2</span> Codepack</h2>
+<div id="outline-container-org14cd6b2" class="outline-2">
+<h2 id="org14cd6b2"><span class="section-number-2">2</span> Codepack</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The codepack for the lab contains the following files:
@@ -714,8 +714,8 @@ The codepack for the lab contains the following files:
 </table>
 </div>
 </div>
-<div id="outline-container-org0d426d4" class="outline-2">
-<h2 id="org0d426d4"><span class="section-number-2">3</span> Problem 2 Overview and Background</h2>
+<div id="outline-container-orgae26bb5" class="outline-2">
+<h2 id="orgae26bb5"><span class="section-number-2">3</span> Problem 2 Overview and Background</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 This lab deals with matrices and vectors again similar to a previous
@@ -730,8 +730,8 @@ implementation.
 </p>
 </div>
 </div>
-<div id="outline-container-org0e78b10" class="outline-2">
-<h2 id="org0e78b10"><span class="section-number-2">4</span> Basic Overview of Threads</h2>
+<div id="outline-container-org37cab15" class="outline-2">
+<h2 id="org37cab15"><span class="section-number-2">4</span> Basic Overview of Threads</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Threads allow the creation of multiple "threads of execution" within
@@ -766,8 +766,8 @@ function calls used to facilitate it.
 </p>
 </div>
 </div>
-<div id="outline-container-org05f5fe4" class="outline-2">
-<h2 id="org05f5fe4"><span class="section-number-2">5</span> Special Note On Testing</h2>
+<div id="outline-container-org30193f6" class="outline-2">
+<h2 id="org30193f6"><span class="section-number-2">5</span> Special Note On Testing</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 The code is tuned to run properly on Zaratan login nodes. Performance
@@ -834,8 +834,8 @@ col_sum_threaded wall time: 4.8283e-02 sec
 </div>
 </div>
 </div>
-<div id="outline-container-org809d041" class="outline-2">
-<h2 id="org809d041"><span class="section-number-2">6</span> QUESTIONS.txt File Contents</h2>
+<div id="outline-container-org2fc2e5f" class="outline-2">
+<h2 id="org2fc2e5f"><span class="section-number-2">6</span> QUESTIONS.txt File Contents</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 Below are the contents of the <code>QUESTIONS.txt</code> file for the lab.
@@ -1189,8 +1189,8 @@ PROBLEM 2 CODE: Complete col_sums_thread()
 </div>
 </div>
 </div>
-<div id="outline-container-orgdea44bc" class="outline-2">
-<h2 id="orgdea44bc"><span class="section-number-2">7</span> Submission</h2>
+<div id="outline-container-org16a8947" class="outline-2">
+<h2 id="org16a8947"><span class="section-number-2">7</span> Submission</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 Follow the instructions at the end of <a href="lab01.html">Lab01</a> if you need a refresher on
@@ -1200,7 +1200,7 @@ how to upload your completed lab zip to Gradescope.
 </div>
 </div>
 <div id="postamble" class="status">
-<hr/> <i> <a href="https://www.umd.edu/web-accessibility" title="UMD Web Accessibility">Web Accessibility</a> <br/> Author: Chris Kauffman (<a href="mailto:profk@umd.edu">profk@umd.edu</a>) <br/> Date: 2026-12-02 Wed 17:14 <br/> </i>
+<hr/> <i> <a href="https://www.umd.edu/web-accessibility" title="UMD Web Accessibility">Web Accessibility</a> <br/> Author: Chris Kauffman (<a href="mailto:profk@umd.edu">profk@umd.edu</a>) <br/> Date: 2026-12-02 Wed 17:16 <br/> </i>
 </div>
 </body>
 </html>
