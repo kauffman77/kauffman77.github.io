@@ -3,10 +3,10 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-11-18 Wed 11:59 -->
+<!-- 2026-12-03 Thu 15:24 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>CMSC216 Project 5: Performance Opt and Threading</title>
+<title>CMSC216 Project 5: Heaps and Performance Optimization</title>
 <meta name="author" content="Chris Kauffman" />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
@@ -493,86 +493,85 @@ hljs.highlightAll();                  // perform highlighting on all pre blocks
 </head>
 <body>
 <div id="preamble" class="status">
-<i>Last Updated: 2026-11-18 Wed 11:59</i>
+<i>Last Updated: 2026-12-03 Thu 15:24</i>
 </div>
 <div id="content" class="content">
-<h1 class="title">CMSC216 Project 5: Performance Opt and Threading</h1>
+<h1 class="title">CMSC216 Project 5: Heaps and Performance Optimization</h1>
 <ul class="org-ul">
-<li><b>Due: 11:59pm Mon 09-Dec-2024</b></li>
-<li><i>Approximately 3.0-4.0% of total grade</i></li>
+<li><b>Due: 11:59pm Fri 08-May-2026</b></li>
+<li><i>Approximately 2.0% of total grade</i></li>
 <li>Submit to <a href="https://www.gradescope.com/"><b>Gradescope</b></a></li>
-<li>Projects are <b>individual work</b>: no collaboration with other students
-is allowed. Seek help from course staff if you get stuck for too long.</li>
+<li>Free Collaboration is allowed on projects. See the Syllabus for details.</li>
 </ul>
-<div id="outline-container-orgfe6f1a1" class="outline-4">
-<h4 id="orgfe6f1a1">CODE/TEST DISTRIBUTION: <a href="p5-code.zip">p5-code.zip</a></h4>
+<div id="outline-container-org5b0b104" class="outline-4">
+<h4 id="org5b0b104">CODE/TEST DISTRIBUTION: <a href="p5-code.zip">p5-code.zip</a></h4>
 </div>
-<div id="outline-container-orgb273ec5" class="outline-4">
-<h4 id="orgb273ec5">Video Overview: <a href="https://youtu.be/Uv7UPc02xlc">https://youtu.be/Uv7UPc02xlc</a></h4>
+<div id="outline-container-org404c5cd" class="outline-4">
+<h4 id="org404c5cd">Video Overview: <a href="https://umd.instructure.com/courses/1398391/pages/week-13-videos">https://umd.instructure.com/courses/1398391/pages/week-13-videos</a></h4>
 </div>
-<div id="outline-container-orgad93881" class="outline-4">
-<h4 id="orgad93881">CHANGELOG:</h4>
-<div class="outline-text-4" id="text-orgad93881">
+<div id="outline-container-orgde951b6" class="outline-4">
+<h4 id="orgde951b6">CHANGELOG:</h4>
+<div class="outline-text-4" id="text-orgde951b6">
 <dl class="org-dl">
-<dt>Sun Dec  8 12:21:37 PM EST 2024</dt><dd>Submission for P5 is open on
-Gradescope after a delay to resolve technical problems with the
-Autograder. Students will NOT see their performance score for
-Problem 2 as this must use GRACE to run. Later, graders will assign
-scores based on the best of 3 runs on an odd GRACE node.</dd>
+<dt>Fri May  1 10:16:06 AM EDT 2026</dt><dd><p>
+<a href="https://piazza.com/class/mkmy0kb448t6wk/post/264">Post 264</a> identified an arithmetic
+problem with the credit involved for Problem 2; it is worth 55
+points and the project specification now reflects this.
+</p>
 
-<dt>Thu Dec  5 04:38:08 PM EST 2024</dt><dd>Typo fix for the value returned
-for <code>mmap()</code> according to <a href="https://piazza.com/class/lzzvmm0hu9v228/post/m4a2q9ar460o1">Post 2217</a>.</dd>
-
-<dt>Mon Dec  2 03:36:15 PM EST 2024</dt><dd>A video overview of the project
-has been posted here: <a href="https://youtu.be/Uv7UPc02xlc">https://youtu.be/Uv7UPc02xlc</a></dd>
-
-<dt>Mon Dec  2 10:36:51 AM EST 2024</dt><dd>Corrected typos in the codepack
-listing which incorrectly listed source files from a previous
-version of Problem 2.</dd>
+<p>
+Additionally, the <code>WORK_DISCLOSURE.txt</code> document was absent from the
+initial release of the project and has been added in now. Up to 10%
+of project credit may be lost for failing to include this document.
+Those who have started the project already can run <code>make update</code> to
+get the template copy in their project directory and are advised to
+do so.
+</p></dd>
 </dl>
 </div>
 </div>
-<div id="outline-container-org0aa184e" class="outline-4">
-<h4 id="org0aa184e"></h4>
-<div class="outline-text-4" id="text-org0aa184e">
+<div id="outline-container-org28e9b34" class="outline-4">
+<h4 id="org28e9b34"></h4>
+<div class="outline-text-4" id="text-org28e9b34">
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1505b2a">1. Introduction</a></li>
-<li><a href="#org7e9ae22">2. Download Code and Setup</a></li>
-<li><a href="#orga765c48">3. <b>Problem 1</b> : EL Malloc</a>
+<li><a href="#org6257253">1. Introduction</a></li>
+<li><a href="#org703650b">2. Download Code and Setup</a></li>
+<li><a href="#org71635c9">3. <b>Problem 1</b> : EL Malloc</a>
 <ul>
-<li><a href="#org03e6ae0">3.1. EL Malloc Data Structures</a></li>
-<li><a href="#org12f01d3">3.2. Block Header/Footer</a></li>
-<li><a href="#orgd7cab75">3.3. Blocks Above/Below</a></li>
-<li><a href="#orga1679c8">3.4. Block Lists and Global Control</a></li>
-<li><a href="#org3ef71f4">3.5. Pointers and "Actual" Space</a></li>
-<li><a href="#org94375cb">3.6. Doubly Linked List Operations</a></li>
-<li><a href="#orgeb5cd2a">3.7. Allocation via Block Splitting</a></li>
-<li><a href="#org0697a82">3.8. Freeing Blocks and Merging</a></li>
-<li><a href="#orgfddf605">3.9. Expanding the Heap</a></li>
-<li><a href="#org7cb1d45">3.10. Overall Code Structure of EL Malloc</a></li>
-<li><a href="#org0a05ab2">3.11. Demo Run using EL Malloc</a></li>
-<li><a href="#org1bf777c">3.12. Grading Criteria for Problem 1</a></li>
+<li><a href="#org400ea0a">3.1. EL Malloc Data Structures</a></li>
+<li><a href="#orgd075679">3.2. Block Header/Footer</a></li>
+<li><a href="#orgd0c1f19">3.3. Blocks Above/Below</a></li>
+<li><a href="#org5d54925">3.4. Block Lists and Global Control</a></li>
+<li><a href="#org51332cf">3.5. Pointers and "Actual" Space</a></li>
+<li><a href="#org766a2bd">3.6. Doubly Linked List Operations</a></li>
+<li><a href="#org350277a">3.7. Allocation via Block Splitting</a></li>
+<li><a href="#org38c44f6">3.8. Freeing Blocks and Merging</a></li>
+<li><a href="#org1108c83">3.9. Expanding the Heap</a></li>
+<li><a href="#orgf7474d9">3.10. Overall Code Structure of EL Malloc</a></li>
+<li><a href="#orgcff9289">3.11. Demo Run using EL Malloc</a></li>
+<li><a href="#orgecba34b">3.12. Grading Criteria for Problem 1</a></li>
 </ul>
 </li>
-<li><a href="#orge69cd84">4. <b>Problem 2</b>: Matrix Column Normalization</a>
+<li><a href="#orgb57811b">4. <b>Problem 2</b>: Matrix Column Normalization</a>
 <ul>
-<li><a href="#orgf1f3286">4.1. Algorithm Overview</a></li>
-<li><a href="#org9439f43">4.2. Optimize Column Normalization</a></li>
-<li><a href="#org0cf777e">4.3. Evaluation on Grace</a></li>
-<li><a href="#orga620287">4.4. <code>colnorm_print.c</code> Testing Program</a></li>
+<li><a href="#org44ef467">4.1. Algorithm Overview</a></li>
+<li><a href="#org240ae97">4.2. Optimize Column Normalization</a></li>
+<li><a href="#org548e820">4.3. Evaluation on Grace</a></li>
+<li><a href="#orga9acbca">4.4. <code>colnorm_print.c</code> Testing Program</a></li>
 <li><a href="#optimizations">4.5. Optimization Suggestions and Documentation</a></li>
-<li><a href="#orgc94d8dd">4.6. Constraints</a></li>
-<li><a href="#orgb63dfe6">4.7. Additional Optimizations for MAKEUP Credit</a></li>
-<li><a href="#orgc160895">4.8. Grading Criteria for Problem 2</a></li>
+<li><a href="#orgc0b542b">4.6. Constraints</a></li>
+<li><a href="#org9cb7d72">4.7. Additional Optimizations for MAKEUP Credit</a></li>
+<li><a href="#org07e6cf0">4.8. Grading Criteria for Problem 2</a></li>
 </ul>
 </li>
-<li><a href="#org90054b5">5. Assignment Submission</a>
+<li><a href="#org60f2df2">5. Work Disclosure</a></li>
+<li><a href="#org80d97fa">6. Assignment Submission</a>
 <ul>
-<li><a href="#org209e768">5.1. Submit to Gradescope</a></li>
-<li><a href="#orga171681">5.2. Late Policies</a></li>
+<li><a href="#orga419328">6.1. Submit to Gradescope</a></li>
+<li><a href="#org80c0c7b">6.2. Late Policies</a></li>
 </ul>
 </li>
 </ul>
@@ -580,8 +579,8 @@ version of Problem 2.</dd>
 </div>
 </div>
 </div>
-<div id="outline-container-org1505b2a" class="outline-2">
-<h2 id="org1505b2a"><span class="section-number-2">1</span> Introduction</h2>
+<div id="outline-container-org6257253" class="outline-2">
+<h2 id="org6257253"><span class="section-number-2">1</span> Introduction</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 This project features a two required problems pertaining to the
@@ -597,12 +596,12 @@ be extended with some work to be a drop-in replacement for
 provided and students will create an optimzied version of it which
 calculates the same result but in a shorter time.  Doing so will
 involve exploiting knowledge of the memory hierarchy to favor cache
-and enabling multi-threading to further boost perforamnce.</li>
+and enabling multi-threading to further boost performance.</li>
 </ol>
 </div>
 </div>
-<div id="outline-container-org7e9ae22" class="outline-2">
-<h2 id="org7e9ae22"><span class="section-number-2">2</span> <a id="org42d286f"></a> Download Code and Setup</h2>
+<div id="outline-container-org703650b" class="outline-2">
+<h2 id="org703650b"><span class="section-number-2">2</span> <a id="org2710525"></a> Download Code and Setup</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Download the code pack linked at the top of the page. Unzip this which
@@ -717,8 +716,8 @@ folder. Ultimately you will re-zip this folder to submit it.
 </table>
 </div>
 </div>
-<div id="outline-container-orga765c48" class="outline-2">
-<h2 id="orga765c48"><span class="section-number-2">3</span> <b>Problem 1</b> : EL Malloc</h2>
+<div id="outline-container-org71635c9" class="outline-2">
+<h2 id="org71635c9"><span class="section-number-2">3</span> <b>Problem 1</b> : EL Malloc</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 A <b>memory allocator</b> is small system which manages heap memory,
@@ -738,7 +737,7 @@ One simple way to implement an allocator is to overlay linked lists
 on the heap which track at a minimum the available chunks of memory
 and possibly also the used chunks.  This comes with a cost: some of
 the bytes of memory in the heap are no longer available for the user
-program but are instead used for the allocator's book-keeping.  
+program but are instead used for the allocator's book-keeping.
 </p>
 
 <p>
@@ -768,8 +767,8 @@ fragmentation of memory, the newly available block is <b>merged</b> with
 adjacent available blocks if possible.</li>
 </ul>
 </div>
-<div id="outline-container-org03e6ae0" class="outline-3">
-<h3 id="org03e6ae0"><span class="section-number-3">3.1</span> EL Malloc Data Structures</h3>
+<div id="outline-container-org400ea0a" class="outline-3">
+<h3 id="org400ea0a"><span class="section-number-3">3.1</span> EL Malloc Data Structures</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 Several data structures defined in <code>el_malloc.h</code> should be studied so
@@ -779,8 +778,8 @@ the required functions should implement.
 </p>
 </div>
 </div>
-<div id="outline-container-org12f01d3" class="outline-3">
-<h3 id="org12f01d3"><span class="section-number-3">3.2</span> Block Header/Footer</h3>
+<div id="outline-container-orgd075679" class="outline-3">
+<h3 id="orgd075679"><span class="section-number-3">3.2</span> Block Header/Footer</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 Each block of memory tracked by EL Malloc is preceded and succeeded by
@@ -824,16 +823,16 @@ shown below.
 </p>
 <div class="org-center">
 
-<div id="org5dbfbe7" class="figure">
-<p><img src="el-malloc-block.png" alt="el-malloc-block.png" style="max-width:100%;" />
+<div id="org6696146" class="figure">
+<p><img src="el_block.png" alt="el_block.png" style="max-width:100%;" />
 </p>
 <p><span class="figure-number">Figure 1: </span>Block data preceded by a header (<code>el_blockhead_t</code>) and followed by a footer (<code>el_blockfoot_t</code>)._</p>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgd7cab75" class="outline-3">
-<h3 id="orgd7cab75"><span class="section-number-3">3.3</span> Blocks Above/Below</h3>
+<div id="outline-container-orgd0c1f19" class="outline-3">
+<h3 id="orgd0c1f19"><span class="section-number-3">3.3</span> Blocks Above/Below</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 One might wonder why the footer appears.  In tracking blocks, there
@@ -848,8 +847,8 @@ This is illustrated in the diagram below.
 </p>
 <div class="org-center">
 
-<div id="org639e43e" class="figure">
-<p><img src="el-malloc-headfoot.png" alt="el-malloc-headfoot.png" style="max-width:100%;" />
+<div id="orgd432493" class="figure">
+<p><img src="el_headfoot.png" alt="el_headfoot.png" style="max-width:100%;" />
 </p>
 <p><span class="figure-number">Figure 2: </span>Finding preceding block header using footer (<code>el_block_below(header)</code>)</p>
 </div>
@@ -893,8 +892,8 @@ useful for doing pointer operations involving bytes.
 </div>
 </div>
 </div>
-<div id="outline-container-orga1679c8" class="outline-3">
-<h3 id="orga1679c8"><span class="section-number-3">3.4</span> Block Lists and Global Control</h3>
+<div id="outline-container-org5d54925" class="outline-3">
+<h3 id="org5d54925"><span class="section-number-3">3.4</span> Block Lists and Global Control</h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 The main purpose of the memory allocator is to track the available and
@@ -914,7 +913,7 @@ typedef struct {
   el_blockhead_t *beg;          // pointer to beg_actual
   el_blockhead_t *end;          // pointer to end_actual
   size_t length;                // length of the used block list (not counting beg/end)
-  size_t bytes;                 // total bytes in list used including overhead; 
+  size_t bytes;                 // total bytes in list used including overhead;
 } el_blocklist_t;
 // NOTE: total available bytes for use/in-use in the list is (bytes - length*EL_BLOCK_OVERHEAD)
 
@@ -941,8 +940,8 @@ structure <code>el_ctl</code> has two lists for available and used space.
 
 <div class="org-center">
 
-<div id="org56ede78" class="figure">
-<p><img src="el-malloc-listsglobal.png" alt="el-malloc-listsglobal.png" style="max-width:100%;" />
+<div id="orgaa3e844" class="figure">
+<p><img src="el_listsglobal.png" alt="el_listsglobal.png" style="max-width:100%;" />
 </p>
 <p><span class="figure-number">Figure 3: </span>Structure of heap with several used/available blocks. Pointers from <code>el_ctl</code> lists allow access to these blocks.</p>
 </div>
@@ -961,8 +960,8 @@ void el_cleanup();
 </div>
 </div>
 </div>
-<div id="outline-container-org3ef71f4" class="outline-3">
-<h3 id="org3ef71f4"><span class="section-number-3">3.5</span> Pointers and "Actual" Space</h3>
+<div id="outline-container-org51332cf" class="outline-3">
+<h3 id="org51332cf"><span class="section-number-3">3.5</span> Pointers and "Actual" Space</h3>
 <div class="outline-text-3" id="text-3-5">
 <p>
 In several structures, there appear pointers named <code>xxx</code> and structs
@@ -987,10 +986,10 @@ to <code>&amp;beg_actual</code> as appears in <code>el_init_blocklist()</code>.
 </p>
 <div class="org-src-container">
 <pre class="src src-c"><code>void el_init_blocklist(el_blocklist_t *list){
-  list-&gt;beg        = &amp;(list-&gt;beg_actual); 
+  list-&gt;beg        = &amp;(list-&gt;beg_actual);
   list-&gt;beg-&gt;state = EL_BEGIN_BLOCK;
   list-&gt;beg-&gt;size  = EL_UNINITIALIZED;
-  ...  
+  ...
 }
 </code></pre>
 </div>
@@ -1002,8 +1001,8 @@ the struct for the list.
 </p>
 </div>
 </div>
-<div id="outline-container-org94375cb" class="outline-3">
-<h3 id="org94375cb"><span class="section-number-3">3.6</span> Doubly Linked List Operations</h3>
+<div id="outline-container-org766a2bd" class="outline-3">
+<h3 id="org766a2bd"><span class="section-number-3">3.6</span> Doubly Linked List Operations</h3>
 <div class="outline-text-3" id="text-3-6">
 <p>
 A large number of operations in EL Malloc boil down to doubly linked
@@ -1053,8 +1052,8 @@ void el_remove_block(el_blocklist_t *list, el_blockhead_t *block);
 </div>
 </div>
 </div>
-<div id="outline-container-orgeb5cd2a" class="outline-3">
-<h3 id="orgeb5cd2a"><span class="section-number-3">3.7</span> <a id="org300bb19"></a> Allocation via Block Splitting</h3>
+<div id="outline-container-org350277a" class="outline-3">
+<h3 id="org350277a"><span class="section-number-3">3.7</span> <a id="org6228ae0"></a> Allocation via Block Splitting</h3>
 <div class="outline-text-3" id="text-3-7">
 <p>
 The basic operation of granting memory on a call to <code>el_malloc(size)</code>
@@ -1066,21 +1065,44 @@ the user request and another representing the remaining space.
 </p>
 
 <p>
-This process is demonstrated in the below diagram in which a request
-for some bytes has been made. It first shows the rough behavior in two
-cases of the <code>el_split_block()</code> function. During <code>el_malloc()</code>, on
-searches the Available List for a block with enough space.  Once
-found, the block is split into the portion that will be used and the
-remaining portion if possible. A pointer to the user area immediately
-after the <code>el_blockhead_t</code> is returned from <code>el_malloc()</code>.
+Note that in some cases, blocks cannot be split: below is a diagram
+showing case analysis for blocks that have sufficient size to meet
+request but cannot be split. The diagram below illustrates the net
+result of <code>el_split_block()</code> which may or may not split a block. Keep
+in mind that any new block created is not assigned to either the
+Available or Used lists but will be in later functions.
 </p>
 
 <div class="org-center">
 
-<div id="org0e80eef" class="figure">
-<p><img src="el-malloc-split.png" alt="el-malloc-split.png" style="max-width:100%;" />
+<div id="org54b40b3" class="figure">
+<p><img src="el_split_cases.png" alt="el_split_cases.png" style="max-width:100%;" />
 </p>
-<p><span class="figure-number">Figure 4: </span>Splitting a block in an allocation request. Top panels shows the behavior of the <code>el_split_block()</code> function. Bottom panels show the beginning and ending state of <code>el_malloc()</code> and one possibility of splitting a block affects the used and available lists.</p>
+<p><span class="figure-number">Figure 4: </span>Shows the behavior of the <code>el_split_block()</code> function in two cases, a block large enough to split and one that is large enough to meet a request but cannot be split.</p>
+</div>
+</div>
+
+<p>
+<b>The rough steps for the <code>el_malloc()</code> function are shown below</b> for
+the case when block splitting occurs.
+</p>
+<ol class="org-ol">
+<li>A block that is large enough to split is located and removed from
+the Available list.</li>
+<li>If the block is large enough, it is cut into 2 parts: the requested
+size and the remainder with a head/foot in between; the original
+block is set to be part of the Used list and the remainder the
+Available list</li>
+<li>The blocks are added to the required lists and a pointer to the
+user data within the now Used block is returned.</li>
+</ol>
+
+<div class="org-center">
+
+<div id="orgcca7b2f" class="figure">
+<p><img src="el_malloc_steps.png" alt="el_malloc_steps.png" style="max-width:100%;" />
+</p>
+<p><span class="figure-number">Figure 5: </span>Steps for <code>el_malloc()</code> when Splitting a block in an allocation request. The rough progression is shown after finding an appropriately sized block which is split into parts with list membership adjusted for both parts.</p>
 </div>
 </div>
 
@@ -1096,13 +1118,13 @@ void *el_malloc(size_t nbytes);
 </div>
 </div>
 </div>
-<div id="outline-container-org0697a82" class="outline-3">
-<h3 id="org0697a82"><span class="section-number-3">3.8</span> Freeing Blocks and Merging</h3>
+<div id="outline-container-org38c44f6" class="outline-3">
+<h3 id="org38c44f6"><span class="section-number-3">3.8</span> Freeing Blocks and Merging</h3>
 <div class="outline-text-3" id="text-3-8">
 <p>
 Freeing memory passes in a pointer to the user area that was
 granted. Immediately preceding this should be a <code>el_blockhead_t</code> and
-it can be found with pointer arithmetic.  
+it can be found with pointer arithmetic.
 </p>
 
 <p>
@@ -1129,10 +1151,10 @@ The diagrams below show two of these cases.
 </p>
 <div class="org-center">
 
-<div id="org537570c" class="figure">
-<p><img src="el-malloc-free-merge.png" alt="el-malloc-free-merge.png" style="max-width:100%;" />
+<div id="org26f6aa8" class="figure">
+<p><img src="el_free-merge.png" alt="el_free-merge.png" style="max-width:100%;" />
 </p>
-<p><span class="figure-number">Figure 5: </span>Two cases of freeing blocks. The 2nd involves merging adjacent nodes with available space.</p>
+<p><span class="figure-number">Figure 6: </span>Two cases of freeing blocks. The 2nd involves merging adjacent nodes with available space.</p>
 </div>
 </div>
 
@@ -1152,8 +1174,8 @@ void el_free(void *ptr);
 </div>
 </div>
 </div>
-<div id="outline-container-orgfddf605" class="outline-3">
-<h3 id="orgfddf605"><span class="section-number-3">3.9</span> Expanding the Heap</h3>
+<div id="outline-container-org1108c83" class="outline-3">
+<h3 id="org1108c83"><span class="section-number-3">3.9</span> Expanding the Heap</h3>
 <div class="outline-text-3" id="text-3-9">
 <p>
 El Malloc initializes the heap with just a single page of memory
@@ -1171,17 +1193,27 @@ function.
 // arguments to those used in el_init() however requests the address
 // of the pages to be at heap_end so that the heap grows
 // contiguously. If this fails, prints the message
-// 
-//  ERROR: Unable to mmap() additional 3 pages
-// 
-// and returns 1. Note that mmap() returns the constant MAP_FAILED on
-// errors and the returned address will not match the requested
-// virtual address on failures.
 //
-// Otherwise, adjusts heap size and end for the expanded heap. Creates
-// a new block for the freshly allocated pages that is added to the
-// available list. Also attempts to merge this block with the block
-// below it. Returns 0 on success.
+//  ERROR: Unable to mmap() additional 3 pages
+//
+// and returns 1.  Otherwise, adjusts heap size and end for the
+// expanded heap. Creates a new block for the freshly allocated pages
+// that is added to the available list. Also attempts to merge this
+// block with the block below it. Returns 0 on success.
+//
+// NOTE ON mmap() USAGE: mmap() returns one of three things if a
+// specific address is requested (its first argument):
+//
+// 1. The address requested indicating the memory mapping succeeded
+//
+// 2. A different address than the one requested if the requeste
+//    address is in use
+//
+// 3. The constant MAP_FAILED if the address mapping failed.
+//
+// #2 and #3 above should trigger this function to immediate print an
+// #error message and return 1 as the heap cannot be made continuous
+// #in those cases.
 </code></pre>
 </div>
 
@@ -1208,15 +1240,15 @@ be transferred here.</li>
 <code>EL_HEAP_START_ADDRESS</code>, <code>el_append_pages_to_heap()</code> should map
 pages starting at the heap end. This will create a continuous
 virtual memory space for the heap as it expands.</li>
-<li>If <code>mmap()</code> fails, it does NOT return <code>NULL</code> and rather returns a
-special constant <code>MAP_FAILED</code> which will be different from the
-requested address. Check if <code>mmap()</code> succeeds or fails based on this
-constant and print the error message indicated if so.</li>
+<li><b>The Return Value for <code>mmap()</code> is important</b> and will be one of
+three things as the docs indicate: the requested address, a
+different address, or <code>MAP_FAILED</code>. The latter two indicate that
+heap expansion has failed.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org7cb1d45" class="outline-3">
-<h3 id="org7cb1d45"><span class="section-number-3">3.10</span> Overall Code Structure of EL Malloc</h3>
+<div id="outline-container-orgf7474d9" class="outline-3">
+<h3 id="orgf7474d9"><span class="section-number-3">3.10</span> Overall Code Structure of EL Malloc</h3>
 <div class="outline-text-3" id="text-3-10">
 <p>
 Below is the code structure of the EL Malloc library.  Some of the
@@ -1224,14 +1256,8 @@ functions have been implemented already while those marked <code>REQUIRED</code>
 must be completed for full credit on the problem.
 </p>
 
-<pre class="example" id="org779fa83">
+<pre class="example" id="org4dba2ee">
 // el_malloc.c: implementation of explicit list malloc functions.
-
-#include &lt;stdio.h&gt;
-
-#include &lt;stdlib.h&gt;
-
-#include &lt;assert.h&gt;
 
 #include "el_malloc.h"
 
@@ -1243,14 +1269,13 @@ el_ctl_t *el_ctl = NULL;
 // Global control variable for the allocator. Must be initialized in
 // el_init().
 
-int el_init();
+int el_init(uint64_t initial_heap_size);
 // Create an initial block of memory for the heap using
 // mmap(). Initialize the el_ctl data structure to point at this
 // block. The initializ size/position of the heap for the memory map
-// are given in the symbols EL_HEAP_INITIAL_SIZE and
-// EL_HEAP_START_ADDRESS.  Initialize the lists in el_ctl to contain a
-// single large block of available memory and no used blocks of
-// memory.
+// are given in the argument symbol and EL_HEAP_START_ADDRESS.
+// Initialize the lists in el_ctl to contain a single large block of
+// available memory and no used blocks of memory.
 
 void el_cleanup();
 // Clean up the heap area associated with the system which unmaps all
@@ -1343,11 +1368,11 @@ el_blockhead_t *el_split_block(el_blockhead_t *block, size_t new_size);
 // assigning it the remaining space. Ensures that the new block has a
 // footer with the correct size. Returns a pointer to the newly
 // created block while the parameter block has its size altered to
-// parameter size. Does not do any linking of blocks.  If the
-// parameter block does not have sufficient size for a split (at least
-// new_size + EL_BLOCK_OVERHEAD for the new header/footer) makes no
-// changes tot the block and returns NULL indicating no new block was
-// created.
+// parameter size. Does not do any linking of blocks nor changes of
+// list membership: this is done elsewhere.  If the parameter block
+// does not have sufficient size for a split (at least new_size +
+// EL_BLOCK_OVERHEAD for the new header/footer) makes no changes tot
+// the block and returns NULL indicating no new block was created.
 
 void *el_malloc(size_t nbytes);
 // REQUIRED
@@ -1372,20 +1397,18 @@ void el_merge_block_with_above(el_blockhead_t *lower);
 // blocks are merged.  Removes both lower and higher from the
 // available list and re-adds lower to the front of the available
 // list.
-//
-// CONSTRAINT: This function merges at most 2 blocks into 1 block.  It
-// does not iterate and has no need to recurse. Its primary use is
-// during el_free() to potentially merge adjacent free blocks together
-// to form one large free block. The heap is maintained by immediately
-// merging any free blocks during el_free() so that there are never
-// adjacent free blocks.
 
 void el_free(void *ptr);
 // REQUIRED
 // Free the block pointed to by the give ptr.  The area immediately
 // preceding the pointer should contain an el_blockhead_t with information
 // on the block size. Attempts to merge the free'd block with adjacent
-// blocks using el_merge_block_with_above().
+// blocks using el_merge_block_with_above(). If called on a NULL
+// pointer or the block is not in state EL_USED, prints the error
+// 
+//   ERROR: el_free() not called on an EL_USED block
+// 
+// and returns immediately without further action.
 
 ////////////////////////////////////////////////////////////////////////////////
 // HEAP EXPANSION FUNCTIONS
@@ -1423,18 +1446,18 @@ int el_append_pages_to_heap(int npages);
 </pre>
 </div>
 </div>
-<div id="outline-container-org0a05ab2" class="outline-3">
-<h3 id="org0a05ab2"><span class="section-number-3">3.11</span> Demo Run using EL Malloc</h3>
+<div id="outline-container-orgcff9289" class="outline-3">
+<h3 id="orgcff9289"><span class="section-number-3">3.11</span> Demo Run using EL Malloc</h3>
 <div class="outline-text-3" id="text-3-11">
 <p>
 Below is a run showing the behavior of a series of <code>el_malloc() /
 el_free()</code> calls.  They are performed in the provided <code>el_demo.c</code>
-program. 
+program.
 </p>
 </div>
-<div id="outline-container-org2f88182" class="outline-4">
-<h4 id="org2f88182">Source for <code>el_demo.c</code></h4>
-<div class="outline-text-4" id="text-org2f88182">
+<div id="outline-container-org54bb870" class="outline-4">
+<h4 id="org54bb870">Source for <code>el_demo.c</code></h4>
+<div class="outline-text-4" id="text-org54bb870">
 <div class="org-src-container">
 <pre class="src src-c"><code>// el_demo.c: Shows use cases for el_malloc() and el_free(). This file
 // can be used for testing but is not itself a test.
@@ -1455,7 +1478,7 @@ void print_ptr(char *str, void *ptr){
 
 int main(){
   printf("EL_BLOCK_OVERHEAD: %lu\n",EL_BLOCK_OVERHEAD);
-  el_init();
+  el_init(EL_HEAP_DEFAULT_SIZE);
 
   printf("INITIAL\n"); el_print_stats(); printf("\n");
 
@@ -1548,9 +1571,9 @@ int main(){
 </div>
 </div>
 </div>
-<div id="outline-container-orgce3ffa9" class="outline-4">
-<h4 id="orgce3ffa9"><a id="org6402170"></a> Output of El Malloc Demo</h4>
-<div class="outline-text-4" id="text-orgce3ffa9">
+<div id="outline-container-org4f48706" class="outline-4">
+<h4 id="org4f48706"><a id="org05fd913"></a> Output of El Malloc Demo</h4>
+<div class="outline-text-4" id="text-org4f48706">
 <div class="org-src-container">
 <pre class="src src-text"><code>EL_BLOCK_OVERHEAD: 40
 INITIAL
@@ -2290,8 +2313,8 @@ HEAP BLOCKS:
 </div>
 </div>
 </div>
-<div id="outline-container-org1bf777c" class="outline-3 grading 45">
-<h3 id="org1bf777c"><span class="section-number-3">3.12</span> <a id="org98434a2"></a> Grading Criteria for Problem 1&nbsp;&nbsp;&nbsp<span class="tag"><span class="grading">grading</span>&nbsp;<span class="45">45</span></span></h3>
+<div id="outline-container-orgecba34b" class="outline-3 grading 50">
+<h3 id="orgecba34b"><span class="section-number-3">3.12</span> <a id="org88744ee"></a> Grading Criteria for Problem 1&nbsp;&nbsp;&nbsp<span class="tag"><span class="grading">grading</span>&nbsp;<span class="50">50</span></span></h3>
 <div class="outline-text-3" id="text-3-12">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -2325,12 +2348,12 @@ HEAP BLOCKS:
 </tbody>
 <tbody>
 <tr>
-<td class="org-right">25</td>
+<td class="org-right">30</td>
 <td class="org-left"><b>Manual Inspection</b></td>
 </tr>
 
 <tr>
-<td class="org-right">4</td>
+<td class="org-right">5</td>
 <td class="org-left"><a href="https://docs.google.com/document/d/1V6W1GBcL2cgOoiIeaz5V83U3BUbfK7wqYia71i0AeXQ/edit?usp=sharing">Code Style</a>: Functions adhere to <a href="https://docs.google.com/document/d/1V6W1GBcL2cgOoiIeaz5V83U3BUbfK7wqYia71i0AeXQ/edit?usp=sharing">CMSC 216 C Coding Style Guide</a> which dictates reasonable indentation, commenting, consistency of curly usage, etc.</td>
 </tr>
 
@@ -2396,7 +2419,7 @@ HEAP BLOCKS:
 
 <tr>
 <td class="org-right">&nbsp;</td>
-<td class="org-left">Use of <code>el_get_foot()</code> to obtain footers for updating size</td>
+<td class="org-left">Use of <code>el_get_footer()</code> to obtain footers for updating size</td>
 </tr>
 
 <tr>
@@ -2420,7 +2443,7 @@ HEAP BLOCKS:
 </tr>
 
 <tr>
-<td class="org-right">3</td>
+<td class="org-right">4</td>
 <td class="org-left"><code>el_malloc()</code></td>
 </tr>
 
@@ -2460,7 +2483,7 @@ HEAP BLOCKS:
 </tr>
 
 <tr>
-<td class="org-right">3</td>
+<td class="org-right">4</td>
 <td class="org-left"><code>el_merge_block_with_above()</code></td>
 </tr>
 
@@ -2495,7 +2518,7 @@ HEAP BLOCKS:
 </tr>
 
 <tr>
-<td class="org-right">3</td>
+<td class="org-right">4</td>
 <td class="org-left"><code>el_free()</code></td>
 </tr>
 
@@ -2520,7 +2543,7 @@ HEAP BLOCKS:
 </tr>
 
 <tr>
-<td class="org-right">3</td>
+<td class="org-right">4</td>
 <td class="org-left"><code>el_append_pages_to_heap()</code></td>
 </tr>
 
@@ -2546,7 +2569,7 @@ HEAP BLOCKS:
 </tbody>
 <tbody>
 <tr>
-<td class="org-right">45</td>
+<td class="org-right">50</td>
 <td class="org-left">Problem Total</td>
 </tr>
 </tbody>
@@ -2554,8 +2577,8 @@ HEAP BLOCKS:
 </div>
 </div>
 </div>
-<div id="outline-container-orge69cd84" class="outline-2">
-<h2 id="orge69cd84"><span class="section-number-2">4</span> <b>Problem 2</b>: Matrix Column Normalization</h2>
+<div id="outline-container-orgb57811b" class="outline-2">
+<h2 id="orgb57811b"><span class="section-number-2">4</span> <b>Problem 2</b>: Matrix Column Normalization</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 The structure of this problem is to optimize a baseline version of an
@@ -2597,8 +2620,8 @@ While these are not the only kinds of optimizations, they are
 significant enough to merit consideration in a programming project.
 </p>
 </div>
-<div id="outline-container-orgf1f3286" class="outline-3">
-<h3 id="orgf1f3286"><span class="section-number-3">4.1</span> Algorithm Overview</h3>
+<div id="outline-container-org44ef467" class="outline-3">
+<h3 id="org44ef467"><span class="section-number-3">4.1</span> Algorithm Overview</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 A common problem in statistics and machine learning is to "normalize"
@@ -2765,8 +2788,8 @@ systems.
 </p>
 </div>
 </div>
-<div id="outline-container-org9439f43" class="outline-3">
-<h3 id="org9439f43"><span class="section-number-3">4.2</span> Optimize Column Normalization</h3>
+<div id="outline-container-org240ae97" class="outline-3">
+<h3 id="org240ae97"><span class="section-number-3">4.2</span> Optimize Column Normalization</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 The purpose of this problem is to write <code>colnorm_OPTM()</code> which is a
@@ -2802,8 +2825,8 @@ Some details are provided in subsequent sections.
 </p>
 </div>
 </div>
-<div id="outline-container-org0cf777e" class="outline-3">
-<h3 id="org0cf777e"><span class="section-number-3">4.3</span> Evaluation on Grace</h3>
+<div id="outline-container-org548e820" class="outline-3">
+<h3 id="org548e820"><span class="section-number-3">4.3</span> Evaluation on Grace</h3>
 <div class="outline-text-3" id="text-4-3">
 <p>
 The file <code>colnorm_benchmark.c</code> provides a benchmark for the speed of
@@ -3010,8 +3033,8 @@ optimizations.
 </blockquote>
 </div>
 </div>
-<div id="outline-container-orga620287" class="outline-3">
-<h3 id="orga620287"><span class="section-number-3">4.4</span> <code>colnorm_print.c</code> Testing Program</h3>
+<div id="outline-container-orga9acbca" class="outline-3">
+<h3 id="orga9acbca"><span class="section-number-3">4.4</span> <code>colnorm_print.c</code> Testing Program</h3>
 <div class="outline-text-3" id="text-4-4">
 <p>
 As one works on implementing optimizations in <code>colnorm_OPTM()</code>, bugs
@@ -3022,9 +3045,9 @@ determined from the command line and is printed on the screen to
 enable hand verification. Examples are below.
 </p>
 </div>
-<div id="outline-container-org794588f" class="outline-4">
-<h4 id="org794588f">Correct Output</h4>
-<div class="outline-text-4" id="text-org794588f">
+<div id="outline-container-orgcba6bf6" class="outline-4">
+<h4 id="orgcba6bf6">Correct Output</h4>
+<div class="outline-text-4" id="text-orgcba6bf6">
 <p>
 Below the output of the optimized version matches the baseline so no
 entries are marked as erroneous.
@@ -3110,9 +3133,9 @@ Matrix:
 </div>
 </div>
 </div>
-<div id="outline-container-org6f534c2" class="outline-4">
-<h4 id="org6f534c2">Error Output</h4>
-<div class="outline-text-4" id="text-org6f534c2">
+<div id="outline-container-orgcdd0d42" class="outline-4">
+<h4 id="orgcdd0d42">Error Output</h4>
+<div class="outline-text-4" id="text-orgcdd0d42">
 <p>
 In this second example, something has gone wrong in the computation
 and all non-matching entries computed by <code>colnorm_OPTM()</code> are marked
@@ -3170,8 +3193,8 @@ Matrix:
 </div>
 </div>
 </div>
-<div id="outline-container-org876fb3f" class="outline-3">
-<h3 id="optimizations"><a id="org876fb3f"></a><span class="section-number-3">4.5</span> <a id="orgcd745cc"></a> Optimization Suggestions and Documentation</h3>
+<div id="outline-container-org91079f1" class="outline-3">
+<h3 id="optimizations"><a id="org91079f1"></a><span class="section-number-3">4.5</span> <a id="org8ef8ea4"></a> Optimization Suggestions and Documentation</h3>
 <div class="outline-text-3" id="text-optimizations">
 <p>
 Labs and lectures will cover several kinds of optimizations which are
@@ -3200,9 +3223,9 @@ to assist you</b>.
 Further guidance on use of threads is below.
 </p>
 </div>
-<div id="outline-container-org721edf6" class="outline-4">
-<h4 id="org721edf6">Division by Rows vs Columns</h4>
-<div class="outline-text-4" id="text-org721edf6">
+<div id="outline-container-orge8ac837" class="outline-4">
+<h4 id="orge8ac837">Division by Rows vs Columns</h4>
+<div class="outline-text-4" id="text-orge8ac837">
 <p>
 The matrix must be divided among worker threads. This can be done
 by assigning a group of columns to each thread or a group of
@@ -3221,9 +3244,9 @@ other threads.
 </p>
 </div>
 </div>
-<div id="outline-container-org27e7b89" class="outline-4">
-<h4 id="org27e7b89">Use of Mutexes</h4>
-<div class="outline-text-4" id="text-org27e7b89">
+<div id="outline-container-org5680455" class="outline-4">
+<h4 id="org5680455">Use of Mutexes</h4>
+<div class="outline-text-4" id="text-org5680455">
 <p>
 Whenever a thread must access a memory element that other threads
 may reference, protect the access to that memory with a
@@ -3236,9 +3259,9 @@ time.
 </p>
 </div>
 </div>
-<div id="outline-container-org9aa19af" class="outline-4">
-<h4 id="org9aa19af">Use of Barriers</h4>
-<div class="outline-text-4" id="text-org9aa19af">
+<div id="outline-container-orgc1ea440" class="outline-4">
+<h4 id="orgc1ea440">Use of Barriers</h4>
+<div class="outline-text-4" id="text-orgc1ea440">
 <p>
 Later parts of the computation may require all threads to complete
 earlier parts.  For example, without having the average for a
@@ -3290,13 +3313,13 @@ void *worker(void *){
 </div>
 </div>
 </div>
-<div id="outline-container-orgc94d8dd" class="outline-3">
-<h3 id="orgc94d8dd"><span class="section-number-3">4.6</span> Constraints</h3>
+<div id="outline-container-orgc0b542b" class="outline-3">
+<h3 id="orgc0b542b"><span class="section-number-3">4.6</span> Constraints</h3>
 <div class="outline-text-3" id="text-4-6">
 </div>
-<div id="outline-container-orgd21bd5b" class="outline-4">
-<h4 id="orgd21bd5b">Use a Mutex</h4>
-<div class="outline-text-4" id="text-orgd21bd5b">
+<div id="outline-container-orga859a5e" class="outline-4">
+<h4 id="orga859a5e">Use a Mutex</h4>
+<div class="outline-text-4" id="text-orga859a5e">
 <p>
 While it may be possible to implement a completely lock-free solution
 with threads, <b>your implementation MUST use mutexes to coordinate
@@ -3307,9 +3330,9 @@ coordination.
 </p>
 </div>
 </div>
-<div id="outline-container-org5144a56" class="outline-4">
-<h4 id="org5144a56">Avoid Global Variables</h4>
-<div class="outline-text-4" id="text-org5144a56">
+<div id="outline-container-org699d766" class="outline-4">
+<h4 id="org699d766">Avoid Global Variables</h4>
+<div class="outline-text-4" id="text-org699d766">
 <p>
 In many simple threaded programs, global variables are a convenient
 way to give worker threads/functions access to shared data. <b>AVOID
@@ -3331,9 +3354,9 @@ might look
 </p>
 </div>
 </div>
-<div id="outline-container-org0be3a90" class="outline-4">
-<h4 id="org0be3a90">Respect Thread Count</h4>
-<div class="outline-text-4" id="text-org0be3a90">
+<div id="outline-container-org873c198" class="outline-4">
+<h4 id="org873c198">Respect Thread Count</h4>
+<div class="outline-text-4" id="text-org873c198">
 <p>
 The last parameter to the optimized function indicates the maximum
 number of threads to use while. During manual inspection, graders will
@@ -3345,8 +3368,8 @@ performance points to 0.
 </div>
 </div>
 </div>
-<div id="outline-container-orgb63dfe6" class="outline-3">
-<h3 id="orgb63dfe6"><span class="section-number-3">4.7</span> Additional Optimizations for MAKEUP Credit</h3>
+<div id="outline-container-org9cb7d72" class="outline-3">
+<h3 id="org9cb7d72"><span class="section-number-3">4.7</span> Additional Optimizations for MAKEUP Credit</h3>
 <div class="outline-text-3" id="text-4-7">
 <p>
 Additional optimizations may be performed to further speed up the
@@ -3378,8 +3401,8 @@ sign that makeup credit is earned.
 </p>
 </div>
 </div>
-<div id="outline-container-orgc160895" class="outline-3 grading 55">
-<h3 id="orgc160895"><span class="section-number-3">4.8</span> Grading Criteria for Problem 2&nbsp;&nbsp;&nbsp<span class="tag"><span class="grading">grading</span>&nbsp;<span class="55">55</span></span></h3>
+<div id="outline-container-org07e6cf0" class="outline-3 grading 50">
+<h3 id="org07e6cf0"><span class="section-number-3">4.8</span> Grading Criteria for Problem 2&nbsp;&nbsp;&nbsp<span class="tag"><span class="grading">grading</span>&nbsp;<span class="50">50</span></span></h3>
 <div class="outline-text-3" id="text-4-8">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -3448,7 +3471,7 @@ sign that makeup credit is earned.
 </tbody>
 <tbody>
 <tr>
-<td class="org-right">10</td>
+<td class="org-right">5</td>
 <td class="org-left">MANUAL INSPECTION of <code>colnorm_optm.c</code></td>
 </tr>
 
@@ -3494,7 +3517,7 @@ sign that makeup credit is earned.
 </tbody>
 <tbody>
 <tr>
-<td class="org-right">55</td>
+<td class="org-right">50</td>
 <td class="org-left">Problem Total</td>
 </tr>
 </tbody>
@@ -3502,33 +3525,133 @@ sign that makeup credit is earned.
 </div>
 </div>
 </div>
-<div id="outline-container-org90054b5" class="outline-2">
-<h2 id="org90054b5"><span class="section-number-2">5</span> Assignment Submission</h2>
+<div id="outline-container-org60f2df2" class="outline-2">
+<h2 id="org60f2df2"><span class="section-number-2">5</span> <a id="org24d78ac"></a> Work Disclosure</h2>
 <div class="outline-text-2" id="text-5">
-</div>
-<div id="outline-container-org209e768" class="outline-3">
-<h3 id="org209e768"><span class="section-number-3">5.1</span> <a id="orgf62d2c5"></a> Submit to Gradescope</h3>
-<div class="outline-text-3" id="text-5-1">
 <p>
-Refer to the Project 1 instructions and adapt them for details of how
-to submit to Gradescope. In summary they are
+In conjunction with the Free Collaboration policy for projects, all
+submissions must include a <code>WORK_DISCLOSURE.txt</code> file. This document
+outlines the resources that were utilized to complete the
+project. Each significant resource, be it course staff member, fellow
+student, website, textbook, AI, or other item should be named with at
+least a sentence describing how that item influenced the submission.
+</p>
+
+<p>
+The rough format of these disclosures is provided in the template
+<code>WORK_DISCLOSURE.txt</code> file that is part of the project. This document
+will be checked for reasonable completeness by staff during Manual
+Inspection. The provided template document is below and should be
+edited and included in the project submission.
+</p>
+
+<p>
+<b>Up to 10% of project credit may be lost for failure to complete and
+type signature in <code>WORK_DISCLOSURE.txt</code></b>
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>                           _________________
+
+                            WORK DISCLOSURE
+                           _________________
+
+
+(A) HUMAN COLLABORATORS
+=======================
+
+  Aside from the person submitting this assignment, the following people
+  contributed ideas and discussion to the completion of this work
+  INCLUDING course staff members. Write NONE if no collaborators were
+  involved.
+  - Person 1 &lt;person1@email.com&gt; helped understand Problem X and the
+    meaning of...
+  - Person 2 &lt;person2@email.com&gt; helped debug Code for Problem Y...
+  - etc.
+
+
+(B) RESOURCE UTILIZATION
+========================
+
+  The following resources such as websites, course notes, artificial
+  intelligence tools (LLMs/ChatBots/etc.) were utilized in the
+  completion of this work. Include course materials such as textbooks
+  and lecture slides as well. (Write NONE if no resources were used
+  [which would be hard to believe]).
+  - Resource 1 is here &lt;https://some.resource.org/useful_stuff.html&gt; and
+    provided help for Problem Z to understand...
+  - Resource 2 is the book "C Code for Dummies" by Boo Kauthor with
+    chapter 8 helping a lot with the malloc()/free() usage on Problem W
+  - Resource 3 is here &lt;https://airegurgitator.com&gt; and provided AI
+    refinements for the algorithm used on problem Q and also helped
+    debug code for Problem N.
+  - etc.
+
+
+(C) ADHERENCE TO THE PRIME DIRECTIVE
+====================================
+
+  PRIME DIRECTIVE: Be able to explain your own work including assignment
+  answers, program code, and exam solutions. The work you submit should
+  be the product of your own effort and reflect your personal
+  understanding. (See the course syllabus for more information.)
+
+  I submit this work in accordance with the PRIME DIRECTIVE. I affirm
+  that I can explain the code and answers within as I created them and
+  they reflect my personal understanding.
+
+  Signed,
+
+  &lt;REPLACE WITH SUBMITTER NAME&gt;
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org80d97fa" class="outline-2">
+<h2 id="org80d97fa"><span class="section-number-2">6</span> Assignment Submission</h2>
+<div class="outline-text-2" id="text-6">
+</div>
+<div id="outline-container-orga419328" class="outline-3">
+<h3 id="orga419328"><span class="section-number-3">6.1</span> <a id="orgbf580ac"></a> Submit to Gradescope</h3>
+<div class="outline-text-3" id="text-6-1">
+<p>
+Submission is identical to lab work. There are two options to submit
+to Gradescope.
 </p>
 
 <ol class="org-ol">
-<li>Type <code>make zip</code> in the project directory to create <code>p4-comlete.zip</code></li>
-<li>Log into <a href="https://www.gradescope.com/">Gradescope</a>, select Project 4, and upload <code>p4-complete.zip</code></li>
+<li><p>
+In a terminal, run the command
+</p>
+<div class="org-src-container">
+<pre class="src src-sh"><code>   &gt;&gt; make submit
+</code></pre>
+</div>
+<p>
+and punch in your email/password on Gradescope to use the provided
+<code>gradescope-submit</code> script to upload your work. This is more
+convenient so is recommended.
+</p></li>
+<li>Run the command <code>make zip</code> to create <code>p1-complete.zip</code>, download
+this file and upload it to Gradescope through a web browser. This
+is a good fallback if you are having trouble with command line
+submission.</li>
 </ol>
+
+<p>
+Refer to <a href="lab01.html#submission">Lab01 Submission Instructions</a> if you need a refresher on
+submitting. 
+</p>
 </div>
 </div>
-<div id="outline-container-orga171681" class="outline-3">
-<h3 id="orga171681"><span class="section-number-3">5.2</span> Late Policies</h3>
-<div class="outline-text-3" id="text-5-2">
+<div id="outline-container-org80c0c7b" class="outline-3">
+<h3 id="org80c0c7b"><span class="section-number-3">6.2</span> Late Policies</h3>
+<div class="outline-text-3" id="text-6-2">
 <p>
 You may wish to review the policy on late project submission which
 will cost 1 Engagement Point per day late. <b>No projects will be
 accepted more than 48 hours after the deadline.</b>
 </p>
-
 
 <p>
 <a href="https://www.cs.umd.edu/~profk/216/syllabus.html#late-submission">https://www.cs.umd.edu/~profk/216/syllabus.html#late-submission</a>
@@ -3538,7 +3661,7 @@ accepted more than 48 hours after the deadline.</b>
 </div>
 </div>
 <div id="postamble" class="status">
-<hr/> <i> <a href="https://www.umd.edu/web-accessibility" title="UMD Web Accessibility">Web Accessibility</a> <br/> Author: Chris Kauffman (<a href="mailto:profk@umd.edu">profk@umd.edu</a>) <br/> Date: 2026-11-18 Wed 11:59 <br/> </i>
+<hr/> <i> <a href="https://www.umd.edu/web-accessibility" title="UMD Web Accessibility">Web Accessibility</a> <br/> Author: Chris Kauffman (<a href="mailto:profk@umd.edu">profk@umd.edu</a>) <br/> Date: 2026-12-03 Thu 15:24 <br/> </i>
 </div>
 </body>
 </html>
